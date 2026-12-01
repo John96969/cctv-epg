@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+data/epg.xml
+data/epg.xml.gz
+data/data.js
+data/stats.json
+data/status.json
+data/unmatched.json

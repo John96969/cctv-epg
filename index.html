@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>央视 / 卫视 EPG</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow">CHINA TV · ELECTRONIC PROGRAMME GUIDE</div>
+        <h1>央视 / 卫视 EPG</h1>
+        <p class="subtitle">自动聚合节目单，输出标准 XMLTV；覆盖央视与各省卫视。</p>
+        <p class="meta" id="generated-at">正在读取数据…</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="data/epg.xml.gz" download>下载 XMLTV（.gz）</a>
+        <a class="btn" href="data/epg.xml" download>下载明文 XML</a>
+        <button class="btn ghost" id="copy-link" type="button">复制订阅地址</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" id="stats" aria-label="总览"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>频道节目单</h2>
+          <p class="panel-note">点击频道查看逐日节目与描述；“有间隙”表示当天节目之间存在超过 1 分钟的空档。</p>
+        </div>
+        <div class="toolbar">
+          <label class="search">
+            <span class="search-icon">⌕</span>
+            <input id="search" type="search" placeholder="搜索频道，如 CCTV5、湖南卫视" autocomplete="off">
+          </label>
+          <div class="chips" id="group-chips" role="tablist" aria-label="分组筛选"></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="channel-table">
+          <thead>
+            <tr>
+              <th>频道</th>
+              <th>分组</th>
+              <th class="num">节目</th>
+              <th class="num">今日</th>
+              <th>描述覆盖</th>
+              <th>时间范围</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody id="channel-rows"></tbody>
+        </table>
+        <div class="empty" id="table-empty" hidden>没有匹配的频道。</div>
+      </div>
+    </section>
+
+    <section class="panel sources-panel">
+      <div class="panel-head">
+        <div>
+          <h2>数据源状态</h2>
+          <p class="panel-note">每个源独立记录最近一次成功时间；失败时会保留上次成功时间，方便判断数据新鲜度。</p>
+        </div>
+      </div>
+      <div class="source-grid" id="sources"></div>
+    </section>
+
+    <footer class="footer">
+      <p>节目信息来自公开 EPG 源，仅供个人节目单展示；频道与节目可能随源调整，请勿用于商业用途。</p>
+      <p id="footer-window"></p>
+    </footer>
+  </main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker" id="modal-kicker"></div>
+          <h3 id="modal-title"></h3>
+          <p class="modal-sub" id="modal-sub"></p>
+        </div>
+        <button class="icon-btn" id="modal-close" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="day-tabs" id="day-tabs" role="tablist"></div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "settings": {
+    "days_back": 1,
+    "days_forward": 6,
+    "desc_min_length": 8,
+    "output_timezone": "+0800",
+    "proxy": "auto"
+  },
+  "sources": [
+    {
+      "name": "51zmt",
+      "urls": ["http://epg.51zmt.top:8000/e1.xml.gz"],
+      "enabled": true,
+      "priority": 1,
+      "timeout": 60,
+      "note": "老张的EPG e1：央视/卫视，约2天，每天早晨更新"
+    },
+    {
+      "name": "laobai",
+      "urls": [
+        "https://laobaiepg.laobaitv.net/guide.xml.gz",
+        "https://laobaiepg.laobaitv.net/guide_mainland.xml"
+      ],
+      "enabled": true,
+      "priority": 2,
+      "timeout": 90,
+      "note": "老白EPG：约8天窗口，负责拉长未来节目表（北京时间 01:00 / 09:00 / 17:00 更新）"
+    },
+    {
+      "name": "sggc",
+      "urls": [
+        "https://raw.githubusercontent.com/sggc/SD-EPG/main/EPG/sggc-desc.xml.gz",
+        "https://gh-proxy.org/https://raw.githubusercontent.com/sggc/SD-EPG/main/EPG/sggc-desc.xml.gz"
+      ],
+      "enabled": true,
+      "priority": 3,
+      "timeout": 120,
+      "note": "公开 XMLTV：约9天窗口，主要用于补齐节目描述与时间缝隙"
+    }
+  ]
+}
