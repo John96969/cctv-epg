@@ -138,6 +138,9 @@ https://<你的用户名>.github.io/<仓库名>/data/epg.xml.gz
 **某个频道没有数据？**
 先看 `data/unmatched.json` 中该源的频道名，把对应名称加进 `channels.json` 的 `aliases`。如果是源本身没有这个频道，可以在 `sources.json` 里换源或关闭该源。
 
+**定时任务没有按点运行？**
+GitHub Actions 的 `schedule` 不保证准时：可能延迟几分钟，负载高时也可能被丢弃。先确认工作流在默认分支 `main` 且状态为 active；如果连续错过，向 `main` 推一次提交重新同步调度，或在 Actions 页面手动运行 `Build EPG`。
+
 **描述覆盖率不高？**
 目前 54.2% 的主要原因是未来几天只有 laobai 的时间表、没有描述；近 3 天有 sggc 补描述，覆盖率明显更高。把更多带描述的公开 XMLTV 加为低优先级源即可，合并逻辑会自动按时段补描述。也可以后续接 TMDB/人工描述库。
 
